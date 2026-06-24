@@ -1,0 +1,17 @@
+.next-step-btn {
+    width: 266px;
+    height: 39px;
+    border-radius: 7px;
+    border: 2px solid var(--color-badge);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-badge);
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.next-step-btn:hover {
+    background-color: var(--color-badge);
+    color: #fff;
+    transition: all ease-in-out 0.3s;
+}

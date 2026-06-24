@@ -1,0 +1,36 @@
+.product-variants {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-block: 10px;
+}
+
+.product-variants .product-variant {
+    background-color: #fff;
+    border: 0.5px solid #CCCCCC;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 5px;
+    cursor: pointer;
+}
+
+.product-variants .selected-product-variant {
+    background-color: rgba(29, 240, 187, 0.04);
+    border: 1px solid #0AA288;
+}
+
+.product-variants .product-variant img {
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+}
+
+.product-variants .product-variant span {
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    color: var(--color-secondary);
+    text-transform: capitalize;
+    padding: 0 !important;
+}

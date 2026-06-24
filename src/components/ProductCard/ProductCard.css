@@ -1,0 +1,107 @@
+.product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 331px;
+    padding: 11px;
+    border-radius: 10px;
+    background-color: #fff;
+}
+
+.selected-product-card {
+    transition: border ease-in-out 0.2s;
+    border: 2px solid rgba(78, 47, 210, 0.7)
+}
+
+.product-card .disc-badge {
+    position: absolute;
+    top: 11px;
+    left: 11px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    background-color: var(--color-badge);
+}
+
+.product-card .img-wrapper {
+    width: 150px;
+    height: 117px;
+    border-radius: 5px;
+    margin: 15% auto 0 auto;
+}
+
+.product-card .product-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-card .product-title {
+    margin-block: 12px;
+    font-size: var(--fs-base);
+    font-weight: bold;
+    color: var(--color-secondary);
+}
+
+.product-card .product-content span {
+    color: rgba(31, 31, 31, 0.75);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    padding: 0 !important;
+}
+
+.product-card .product-content a {
+    display: inline-block;
+    margin-inline-start: 5px;
+    color: #0000EE;
+    font-size: var(--fs-xs);
+}
+
+.product-card .product-card-footer {
+    margin-block: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-card .product-card-footer .product-qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-card .product-card-footer .product-qty button {
+    cursor: pointer;
+    background-color: #F0F4F7;
+    border: none;
+    border-radius: 4px;
+}
+
+.product-card .product-card-footer .product-qty span {
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+.product-card .product-card-footer .product-price {
+    display: flex;
+    gap: 3px;
+}
+
+.product-card .product-card-footer .product-price .old-price {
+    color: var(--color-discount);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    text-decoration: line-through;
+}
+
+.product-card .product-card-footer .product-price .new-price {
+    color: var(--color-price);
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    padding: 0 !important;
+}

@@ -1,0 +1,65 @@
+.accordion-item {
+    margin-block-end: 15px;
+    padding-block: 5px;
+    border: none !important;
+    border-radius: 10px;
+}
+
+.accordion-item span {
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    padding-inline-start: 10px;
+    color: rgba(72, 72, 72, 1);
+}
+
+.accordion-item .accordion-button {
+    border-block: 1px solid rgba(31, 31, 31, 1) !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 15px !important;
+    justify-content: space-between;
+}
+
+.accordion-item .accordion-button img {
+    width: 25px;
+    height: 25px;
+    object-fit: cover;
+}
+
+.accordion-item div .category-title {
+    font-size: var(--fs-lg);
+    font-weight: bold;
+    padding: 0 !important;
+    color: #0B0D10;
+}
+
+
+.accordion-button:not(.collapsed)::after {
+    background-image: none !important
+}
+
+.accordion-item-selected-item h5 {
+    color: var(--color-badge);
+    margin-block-end: 0;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+}
+
+.accordion-item-selected-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: absolute;
+    right: 10px;
+}
+
+@media (max-width:525px) {
+    .accordion-item .accordion-button img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .accordion-item div .category-title {
+        font-size: 15px;
+    }
+}

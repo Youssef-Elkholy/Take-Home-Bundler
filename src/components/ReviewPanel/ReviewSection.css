@@ -1,0 +1,92 @@
+.review-section h3 {
+    color: #A8B2BD;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 3%;
+    text-transform: uppercase;
+}
+
+/* review item */
+
+.review-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-end: 10px;
+}
+
+.review-item .review-item-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-item .review-item-left .review-item-img {
+    width: 45px;
+    height: 45px;
+    padding: 5px;
+    background-color: #fff;
+    object-fit: scale-down;
+    border-radius: 5px;
+}
+
+.review-item .review-item-left h4 {
+    font-weight: 600;
+    font-size: var(--fs-sm);
+    line-height: 16px;
+    letter-spacing: 0.5%;
+    color: #0B0D10;
+    margin-block-end: 0;
+}
+
+
+.review-item .review-item-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.review-item .review-item-right .review-item-right-price {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.review-item .review-item-right .review-item-right-price .original {
+    color: #6F7882;
+    font-size: var(--fs-sm);
+    font-weight: 400;
+    text-decoration: line-through;
+}
+
+.review-item .review-item-right .review-item-right-price .disc {
+    color: var(--color-badge);
+    font-size: var(--fs-base);
+    font-weight: bold;
+}
+
+@media (max-width : 525px) {
+    .review-item .review-item-right .review-item-right-price {
+        flex-direction: column;
+        gap: 0px;
+    }
+
+    .review-item .review-item-left {
+        gap: 2px;
+    }
+
+    .review-item .review-item-left .review-item-img {
+        width: 30px;
+        height: 30px;
+    }
+
+    .review-item .review-item-left h4 {
+        font-size: 10px;
+    }
+
+    .quantity-stepper {
+        gap: 5px;
+    }
+}
