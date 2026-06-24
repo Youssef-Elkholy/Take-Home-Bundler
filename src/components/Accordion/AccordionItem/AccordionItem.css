@@ -63,3 +63,19 @@
         font-size: 15px;
     }
 }
+
+
+/* Products grid */
+.products-grid {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fill,
+            minmax(220px, 1fr));
+}
+
+.next-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-block-start: 20px;
+}

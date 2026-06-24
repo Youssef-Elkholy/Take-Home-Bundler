@@ -36,7 +36,7 @@ function ReviewItem({ item }) {
         {item.variantName && (
           <>
             <strong className="text-danger">x</strong>
-            <span className="mx-2">{item.variantName}</span>
+            <span className="mx-2 text-capitalize">{item.variantName}</span>
           </>
         )}
       </div>

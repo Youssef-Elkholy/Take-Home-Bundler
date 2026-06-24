@@ -1,9 +1,9 @@
 // src/store/bundleStore.js
 
 import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { getSavedBundle, saveBundle } from "../utils/storage";
 
-const initialState = {
+const defaultBundle = {
   activeStep: "cameras",
 
   selectedVariants: {
@@ -12,7 +12,6 @@ const initialState = {
   },
 
   quantities: {
-    // Cameras
     "Wyze-Cam-v4": {
       white: 1,
     },
@@ -21,7 +20,6 @@ const initialState = {
       white: 2,
     },
 
-    // Sensors
     "Wyze-Sense-Motion-Sensor": {
       default: 2,
     },
@@ -30,81 +28,81 @@ const initialState = {
       default: 1,
     },
 
-    // Accessories
     "Wyze-MicroSD-Card(256GB)": {
       default: 2,
     },
 
-    // Plan
     "Cam-Unlimited-Plan": {
       default: 1,
     },
   },
 };
 
-export const useBundleStore = create(
-  persist(
-    (set) => ({
-      ...initialState,
+const initialState = getSavedBundle() || defaultBundle;
 
-      setActiveStep: (step) =>
-        set({
-          activeStep: step,
-        }),
+export const useBundleStore = create((set, get) => ({
+  ...initialState,
 
-      nextStep: (nextStepSlug) =>
-        set({
-          activeStep: nextStepSlug,
-        }),
-
-      setSelectedVariant: (productSlug, variantId) =>
-        set((state) => ({
-          selectedVariants: {
-            ...state.selectedVariants,
-
-            [productSlug]: variantId,
-          },
-        })),
-
-      increaseQty: (productSlug, variantId = "default") =>
-        set((state) => ({
-          quantities: {
-            ...state.quantities,
-
-            [productSlug]: {
-              ...state.quantities[productSlug],
-
-              [variantId]:
-                (state.quantities[productSlug]?.[variantId] || 0) + 1,
-            },
-          },
-        })),
-
-      decreaseQty: (productSlug, variantId = "default") =>
-        set((state) => {
-          const currentQty = state.quantities[productSlug]?.[variantId] || 0;
-
-          return {
-            quantities: {
-              ...state.quantities,
-
-              [productSlug]: {
-                ...state.quantities[productSlug],
-
-                [variantId]: Math.max(0, currentQty - 1),
-              },
-            },
-          };
-        }),
-
-      saveSystem: () => {
-        return true;
-      },
-
-      resetBundle: () => set(initialState),
+  setActiveStep: (step) =>
+    set({
+      activeStep: step,
     }),
-    {
-      name: "bundle-builder",
-    },
-  ),
-);
+
+  nextStep: (nextStepSlug) =>
+    set({
+      activeStep: nextStepSlug,
+    }),
+
+  setSelectedVariant: (productSlug, variantId) =>
+    set((state) => ({
+      selectedVariants: {
+        ...state.selectedVariants,
+
+        [productSlug]: variantId,
+      },
+    })),
+
+  increaseQty: (productSlug, variantId = "default") =>
+    set((state) => ({
+      quantities: {
+        ...state.quantities,
+
+        [productSlug]: {
+          ...state.quantities[productSlug],
+
+          [variantId]: (state.quantities[productSlug]?.[variantId] || 0) + 1,
+        },
+      },
+    })),
+
+  decreaseQty: (productSlug, variantId = "default") =>
+    set((state) => {
+      const currentQty = state.quantities[productSlug]?.[variantId] || 0;
+
+      return {
+        quantities: {
+          ...state.quantities,
+
+          [productSlug]: {
+            ...state.quantities[productSlug],
+
+            [variantId]: Math.max(0, currentQty - 1),
+          },
+        },
+      };
+    }),
+
+  saveSystem: () => {
+    const state = get();
+
+    saveBundle({
+      activeStep: state.activeStep,
+
+      quantities: state.quantities,
+
+      selectedVariants: state.selectedVariants,
+    });
+  },
+
+  resetBundle: () => set(defaultBundle),
+}));

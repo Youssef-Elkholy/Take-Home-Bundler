@@ -1,6 +1,7 @@
 .product-variants {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit,
+            minmax(50px, 1fr));
     gap: 5px;
     margin-block: 10px;
 }
