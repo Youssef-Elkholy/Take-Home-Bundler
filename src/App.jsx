@@ -7,8 +7,9 @@ import "./App.css";
 
 function App() {
   return (
-    <main className="container">
-      <div className="row my-5">
+    <main className="container my-5">
+      <h1 className="mobile-header-text">Let’s get started!</h1>
+      <div className="row">
         <div className="col-xs-12 col-md-12 col-lg-7 col-xxl-12 mb-3">
           <Accordion categories={bundleData.categories} />
         </div>
